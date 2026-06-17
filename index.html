@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Speaking B1 · 26 Habilidades + Prática</title>
+  <style>
+    :root {
+      --news: #0d9488;
+      --opinion: #d97706;
+      --grammar: #2563eb;
+      --social: #7c3aed;
+      --hypothetical: #dc2626;
+      --comparison: #059669;
+      --practice: #7B1FA2;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8fafc;
+      padding: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    h1 {
+      font-size: 1.8rem;
+      color: #0f172a;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #475569;
+      margin-bottom: 24px;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+    .category-btn {
+      padding: 6px 14px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .category-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .news-btn { background-color: var(--news); color: white; }
+    .opinion-btn { background-color: var(--opinion); color: white; }
+    .grammar-btn { background-color: var(--grammar); color: white; }
+    .social-btn { background-color: var(--social); color: white; }
+    .hypothetical-btn { background-color: var(--hypothetical); color: white; }
+    .comparison-btn { background-color: var(--comparison); color: white; }
+    .practice-btn { background-color: var(--practice); color: white; }
+    .flashcards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .flashcard {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.25s;
+      border-left: 6px solid;
+    }
+    .flashcard:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    }
+    .flashcard.news { border-color: var(--news); }
+    .flashcard.opinion { border-color: var(--opinion); }
+    .flashcard.grammar { border-color: var(--grammar); }
+    .flashcard.social { border-color: var(--social); }
+    .flashcard.hypothetical { border-color: var(--hypothetical); }
+    .flashcard.comparison { border-color: var(--comparison); }
+    .flashcard.practice { border-color: var(--practice); }
+    .flashcard-header {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .flashcard-header .emoji { font-size: 1.4rem; }
+    .content { display: none; }
+    .content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .question {
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 14px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .answer, .explanation, .examples {
+      padding: 12px;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+    .answer { background: #e0f2fe; border-left: 3px solid #2563eb; }
+    .explanation { background: #dcfce7; border-left: 3px solid #059669; }
+    .examples { background: #fff3e0; border-left: 3px solid #d97706; }
+    .example-item {
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+    .example-item:before { content: "→"; position: absolute; left: 0; color: #4b5563; }
+    .practice-content { background: #f9eefc; padding: 12px; border-radius: 12px; margin: 10px 0; border-left: 3px solid var(--practice); }
+    .practice-item {
+      margin-bottom: 20px;
+      padding: 12px;
+      background: #ffffffcc;
+      border-radius: 16px;
+      border-left: 3px solid var(--practice);
+    }
+    .practice-question {
+      font-weight: 700;
+      color: #7B1FA2;
+      margin-bottom: 10px;
+    }
+    .quiz-options {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0;
+    }
+    .quiz-options li {
+      background: #f8fafc;
+      margin: 6px 0;
+      padding: 8px 12px;
+      border-radius: 30px;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+    .quiz-options li:hover {
+      background: #e2e8f0;
+      transform: translateX(3px);
+    }
+    .correct { background: #c8f0d1 !important; border-color: #2c7a2c !important; }
+    .incorrect { background: #fcd0cf !important; border-color: #c53030 !important; }
+    .practice-answer {
+      background: #f0f4ff;
+      padding: 8px 12px;
+      border-radius: 14px;
+      margin-top: 8px;
+      display: none;
+      font-size: 0.9rem;
+    }
+    .practice-answer.active { display: block; }
+    .hidden { display: none; }
+    .tag {
+      display: inline-block;
+      background: #e2e8f0;
+      padding: 0.15rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #2d3748;
+      margin-top: 0.5rem;
+    }
+    /* VOCABULARY PANEL */
+    .vocab-panel {
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin: 30px 0 20px;
+      border-left: 6px solid #2563eb;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .vocab-panel h2 {
+      font-size: 1.3rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .vocab-item {
+      background: white;
+      padding: 8px 14px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid #e2e8f0;
+    }
+    .vocab-item:hover {
+      background: #e6f0ff;
+      transform: scale(1.02);
+    }
+    .vocab-en {
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .vocab-pt {
+      color: #475569;
+      font-size: 0.9rem;
+    }
+    .speaker-icon {
+      font-size: 1.1rem;
+      margin-right: 4px;
+      color: #2563eb;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: #6c757d;
+      font-size: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .flashcards-container { grid-template-columns: 1fr; }
+      .category-btn { padding: 5px 12px; font-size: 0.8rem; }
+      h1 { font-size: 1.6rem; }
+      .vocab-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🗣️ Speaking · B1</h1>
+  <div class="subtitle">26 habilidades essenciais + Prática integrada · Modelo 4.0</div>
+
+  <div class="categories">
+    <button class="category-btn news-btn" onclick="filterCards('news')">📰 News</button>
+    <button class="category-btn opinion-btn" onclick="filterCards('opinion')">💬 Opinião</button>
+    <button class="category-btn grammar-btn" onclick="filterCards('grammar')">📐 Gramática</button>
+    <button class="category-btn social-btn" onclick="filterCards('social')">🤝 Social</button>
+    <button class="category-btn hypothetical-btn" onclick="filterCards('hypothetical')">🌀 Hipotético</button>
+    <button class="category-btn comparison-btn" onclick="filterCards('comparison')">⚖️ Comparação</button>
+    <button class="category-btn practice-btn" onclick="filterCards('practice')">📝 Prática</button>
+    <button class="category-btn" onclick="filterCards('all')" style="background: #2d3748; color: white;">📚 Todos</button>
+  </div>
+
+  <div class="flashcards-container">
+    <!-- ===== CARDS TEÓRICOS (26 habilidades) ===== -->
+    <!-- 1 - news -->
+    <div class="flashcard news" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">📰</span> Talking about news</div>
+      <div class="content">
+        <div class="question">❓ What happened in the news today?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> There was a big protest in the city center.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usamos o passado simples para descrever eventos específicos e recentes.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I saw the news about the flood.</div>
+                <div class="example-item">🟢 They reported a fire in the building.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">news</span>
+      </div>
+    </div>
+
+    <!-- 2 - news + opinion -->
+    <div class="flashcard news opinion" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">💬</span> Discussing news</div>
+      <div class="content">
+        <div class="question">❓ What do you think about the protest?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I think it’s important that people express their opinions.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Expressar opiniões usando frases simples para mostrar seu ponto de vista.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 In my opinion, it was a peaceful demonstration.</div>
+                <div class="example-item">🟢 I believe the news coverage was biased.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">news · opinion</span>
+      </div>
+    </div>
+
+    <!-- 3 - opinion -->
+    <div class="flashcard opinion" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🤝</span> Agreeing / disagreeing</div>
+      <div class="content">
+        <div class="question">❓ Don’t you think the media exaggerates sometimes?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I agree to some extent, but sometimes it’s necessary to raise awareness.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar expressões para concordar parcialmente ou discordar educadamente.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I agree completely.</div>
+                <div class="example-item">🟢 I don’t agree with that point.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">opinion</span>
+      </div>
+    </div>
+
+    <!-- 4 - grammar -->
+    <div class="flashcard grammar" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">📐</span> Verb tenses – Q & A</div>
+      <div class="content">
+        <div class="question">❓ Have you ever met a famous person?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> Yes, I met a singer at the airport last year.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Uso do presente perfeito para experiências e do passado simples para eventos específicos.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I have visited London twice.</div>
+                <div class="example-item">🟢 Did you watch the game yesterday?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">grammar</span>
+      </div>
+    </div>
+
+    <!-- 5 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">❤️</span> Expressing interests</div>
+      <div class="content">
+        <div class="question">❓ What are you interested in?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I’m really interested in photography and traveling.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Falar sobre gostos e preferências usando verbos como 'be interested in'.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I like reading novels.</div>
+                <div class="example-item">🟢 She’s interested in learning languages.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 6 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🍽️</span> Offering options</div>
+      <div class="content">
+        <div class="question">❓ Would you like to watch a movie or go to a restaurant?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> Let’s go to a restaurant. I’m hungry!</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar 'Would you like...' para oferecer escolhas educadas.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 Would you prefer tea or coffee?</div>
+                <div class="example-item">🟢 You can choose between these two options.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 7 - news -->
+    <div class="flashcard news" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">📱</span> Talking about the media</div>
+      <div class="content">
+        <div class="question">❓ How do you usually get the news?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I usually read online newspapers on my phone.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Falar sobre fontes de informação e mídia usando vocabulário específico.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I watch the news on TV every evening.</div>
+                <div class="example-item">🟢 Social media is a common way to get updates.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">news</span>
+      </div>
+    </div>
+
+    <!-- 8 - grammar -->
+    <div class="flashcard grammar" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">⏳</span> Present perfect continuous</div>
+      <div class="content">
+        <div class="question">❓ What have you been doing lately?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I’ve been studying English and working a lot.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usado para ações iniciadas no passado que continuam no presente.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 She has been reading that book for hours.</div>
+                <div class="example-item">🟢 We have been waiting here since morning.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">grammar</span>
+      </div>
+    </div>
+
+    <!-- 9 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🍲</span> Describing food prep</div>
+      <div class="content">
+        <div class="question">❓ How is feijoada prepared?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> Feijoada is made with black beans and different types of meat.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Uso da voz passiva para descrever o processo de preparo.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 The vegetables are chopped finely.</div>
+                <div class="example-item">🟢 The cake is baked at 180°C for 30 minutes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 10 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">📝</span> Writing a recipe</div>
+      <div class="content">
+        <div class="question">❓ What ingredients do I need for brigadeiro?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> You need condensed milk, cocoa powder, butter, and chocolate sprinkles.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Aprender vocabulário e estrutura para listar ingredientes e passos.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 First, mix the flour and sugar.</div>
+                <div class="example-item">🟢 Then, bake the mixture for 25 minutes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 11 - social + opinion -->
+    <div class="flashcard social opinion" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🎬</span> Making recommendations</div>
+      <div class="content">
+        <div class="question">❓ Can you recommend a good movie?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> Yes! You should watch “The Secret Life of Walter Mitty.” It’s amazing.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar expressões para recomendar algo e aceitar recomendações.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 You should try the new restaurant downtown.</div>
+                <div class="example-item">🟢 I recommend reading this book.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social · opinion</span>
+      </div>
+    </div>
+
+    <!-- 12 - hypothetical -->
+    <div class="flashcard hypothetical" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🆘</span> Reacting to situations</div>
+      <div class="content">
+        <div class="question">❓ What would you do if you lost your passport?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I would go to the police and contact my embassy.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar o condicional para expressar reações hipotéticas.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 If I were you, I’d call the doctor.</div>
+                <div class="example-item">🟢 I would help if I could.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">hypothetical</span>
+      </div>
+    </div>
+
+    <!-- 13 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🧠</span> Awareness / unawareness</div>
+      <div class="content">
+        <div class="question">❓ Did you know about the new schedule?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> No, I wasn’t aware of it.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Expressar se você sabe ou não sobre uma informação usando 'aware' e 'know'.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I was aware of the changes.</div>
+                <div class="example-item">🟢 She didn’t know about the meeting.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 14 - opinion -->
+    <div class="flashcard opinion" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🎯</span> Expressing expectations</div>
+      <div class="content">
+        <div class="question">❓ What do you expect from this job?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I expect to learn new skills and grow professionally.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Falar sobre expectativas usando 'expect to'.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I expect good results.</div>
+                <div class="example-item">🟢 They expect to finish the project soon.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">opinion</span>
+      </div>
+    </div>
+
+    <!-- 15 - hypothetical -->
+    <div class="flashcard hypothetical" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">💭</span> Hypothetical situations</div>
+      <div class="content">
+        <div class="question">❓ If you won the lottery, what would you do?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I would travel around the world.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar o condicional para falar de situações irreais ou hipotéticas.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 If I had more time, I would learn another language.</div>
+                <div class="example-item">🟢 She would buy a new car if she had the money.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">hypothetical</span>
+      </div>
+    </div>
+
+    <!-- 16 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🙏</span> Discuss ways to be polite</div>
+      <div class="content">
+        <div class="question">❓ How can you be polite in a conversation?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> By using 'please', 'thank you', and softening your requests.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Praticar expressões que suavizam pedidos e mostram respeito.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 Could you please help me?</div>
+                <div class="example-item">🟢 I would appreciate it if you could send the report.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 17 - comparison -->
+    <div class="flashcard comparison" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🏙️</span> Compare cities</div>
+      <div class="content">
+        <div class="question">❓ How is New York different from London?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> New York is busier, but London has more historical buildings.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar comparativos para destacar diferenças entre lugares.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 Paris is more romantic than Berlin.</div>
+                <div class="example-item">🟢 Tokyo is larger than Osaka.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">comparison</span>
+      </div>
+    </div>
+
+    <!-- 18 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">⚠️</span> Report & respond to problem</div>
+      <div class="content">
+        <div class="question">❓ There is a problem with the internet connection. What do you say?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> The internet isn’t working. Could you check it, please?</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Descrever problemas e pedir ajuda de forma educada.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 The printer isn’t working.</div>
+                <div class="example-item">🟢 Could you help me with this issue?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 19 - grammar -->
+    <div class="flashcard grammar" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">📢</span> Report commands / advice</div>
+      <div class="content">
+        <div class="question">❓ How do you report someone telling you to be careful?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> He told me to be careful.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar o discurso indireto para reportar ordens e conselhos.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 She told me not to be late.</div>
+                <div class="example-item">🟢 They advised us to take a break.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">grammar</span>
+      </div>
+    </div>
+
+    <!-- 20 - comparison + grammar -->
+    <div class="flashcard comparison grammar" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">📏</span> Comparative / superlative</div>
+      <div class="content">
+        <div class="question">❓ What is the comparative form of 'big'?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> 'Bigger' is the comparative form.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Formar comparativos e superlativos para descrever diferenças.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 This car is faster than that one.</div>
+                <div class="example-item">🟢 She is the tallest in the class.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">comparison · grammar</span>
+      </div>
+    </div>
+
+    <!-- 21 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🧑‍🤝‍🧑</span> Character traits</div>
+      <div class="content">
+        <div class="question">❓ How would you describe a generous person?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> A generous person is kind and willing to share.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar adjetivos para descrever características pessoais.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 She is honest and hardworking.</div>
+                <div class="example-item">🟢 He can be very shy sometimes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 22 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🖐️</span> Interrupt politely</div>
+      <div class="content">
+        <div class="question">❓ How do you interrupt someone politely?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> Excuse me, may I say something?</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Frases para interromper educadamente em conversas.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 Sorry to interrupt, but...</div>
+                <div class="example-item">🟢 Can I add something here?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 23 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">👌</span> Agree to an interruption</div>
+      <div class="content">
+        <div class="question">❓ How do you agree when someone interrupts?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> Sure, go ahead.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Frases para aceitar interrupções de forma educada.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 Of course, what do you want to say?</div>
+                <div class="example-item">🟢 Please, continue.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 24 - hypothetical -->
+    <div class="flashcard hypothetical" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">✨</span> Wishes for the present</div>
+      <div class="content">
+        <div class="question">❓ What do you wish you had right now?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I wish I had a vacation.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Usar 'wish' para expressar desejos no presente ou futuro.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I wish it were sunny today.</div>
+                <div class="example-item">🟢 She wishes she knew the answer.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">hypothetical</span>
+      </div>
+    </div>
+
+    <!-- 25 - social -->
+    <div class="flashcard social" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🧘</span> Discuss ways to relax</div>
+      <div class="content">
+        <div class="question">❓ How do you usually relax after work?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> I like to listen to music and read a book.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Falar sobre hobbies e métodos para relaxar usando verbos comuns.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 I enjoy going for walks.</div>
+                <div class="example-item">🟢 Watching movies helps me relax.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">social</span>
+      </div>
+    </div>
+
+    <!-- 26 - grammar -->
+    <div class="flashcard grammar" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🔗</span> Define relative expressions</div>
+      <div class="content">
+        <div class="question">❓ What does 'as soon as' mean?</div>
+        <div class="content">
+          <div class="answer"><strong>✅ Resposta:</strong> 'As soon as' means immediately after something happens.</div>
+          <div class="content">
+            <div class="explanation"><strong>📌 Explicação:</strong> Explicação e uso de expressões relativas para conectar ideias.</div>
+            <div class="content">
+              <div class="examples">
+                <strong>📘 Exemplos:</strong>
+                <div class="example-item">🟢 Call me as soon as you arrive.</div>
+                <div class="example-item">🟢 She left as soon as the meeting ended.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="tag">grammar</span>
+      </div>
+    </div>
+
+    <!-- ===== PRÁTICA 1: IDENTIFICAÇÃO ===== -->
+    <div class="flashcard practice" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🔍</span> Prática - Identificação</div>
+      <div class="content">
+        <div class="question">Identifique o tempo / estrutura verbal correta:</div>
+        <div class="practice-content">
+          <div class="practice-item"><div class="practice-question">1. "She has been studying for hours."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'Present Perfect Continuous')">Present Perfect Continuous</li><li onclick="checkAnswer(this, 'Present Perfect Simple')">Present Perfect Simple</li><li onclick="checkAnswer(this, 'Past Continuous')">Past Continuous</li></ul><div class="practice-answer">✅ <strong>Present Perfect Continuous</strong> – foco na duração.</div></div>
+          <div class="practice-item"><div class="practice-question">2. "They play tennis every Sunday."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'Present Simple')">Present Simple</li><li onclick="checkAnswer(this, 'Present Continuous')">Present Continuous</li><li onclick="checkAnswer(this, 'Present Perfect')">Present Perfect</li></ul><div class="practice-answer">✅ <strong>Present Simple</strong> – rotina / hábito.</div></div>
+          <div class="practice-item"><div class="practice-question">3. "He is always losing his keys!"</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'Present Continuous')">Present Continuous</li><li onclick="checkAnswer(this, 'Present Simple')">Present Simple</li><li onclick="checkAnswer(this, 'Present Perfect Continuous')">Present Perfect Continuous</li></ul><div class="practice-answer">✅ <strong>Present Continuous</strong> – com "always" para irritação.</div></div>
+          <div class="practice-item"><div class="practice-question">4. "I have already sent the email."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'Present Perfect Simple')">Present Perfect Simple</li><li onclick="checkAnswer(this, 'Present Perfect Continuous')">Present Perfect Continuous</li><li onclick="checkAnswer(this, 'Past Simple')">Past Simple</li></ul><div class="practice-answer">✅ <strong>Present Perfect Simple</strong> – com "already", resultado.</div></div>
+          <div class="practice-item"><div class="practice-question">5. "They have been painting the house for two weeks."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'Present Perfect Continuous')">Present Perfect Continuous</li><li onclick="checkAnswer(this, 'Present Perfect Simple')">Present Perfect Simple</li><li onclick="checkAnswer(this, 'Past Continuous')">Past Continuous</li></ul><div class="practice-answer">✅ <strong>Present Perfect Continuous</strong> – ênfase na duração.</div></div>
+          <div class="practice-item"><div class="practice-question">6. "Water boils at 100°C."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'Present Simple')">Present Simple</li><li onclick="checkAnswer(this, 'Present Continuous')">Present Continuous</li><li onclick="checkAnswer(this, 'Present Perfect')">Present Perfect</li></ul><div class="practice-answer">✅ <strong>Present Simple</strong> – fato universal.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRÁTICA 2: TRANSFORMAÇÃO ===== -->
+    <div class="flashcard practice" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🔄</span> Prática - Transformação</div>
+      <div class="content">
+        <div class="question">Transforme a frase conforme solicitado:</div>
+        <div class="practice-content">
+          <div class="practice-item"><div class="practice-question">1. (Para Present Continuous) "She works in an office."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'She is working in an office.')">She is working in an office.</li><li onclick="checkAnswer(this, 'She has worked in an office.')">She has worked in an office.</li><li onclick="checkAnswer(this, 'She was working in an office.')">She was working in an office.</li></ul><div class="practice-answer">✅ <strong>She is working in an office.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">2. (Para Present Perfect Simple) "I live here since 2020." (corrija)</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'I have lived here since 2020.')">I have lived here since 2020.</li><li onclick="checkAnswer(this, 'I am living here since 2020.')">I am living here since 2020.</li><li onclick="checkAnswer(this, 'I live here since 2020.')">I live here since 2020.</li></ul><div class="practice-answer">✅ <strong>I have lived here since 2020.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">3. (Para Present Perfect Continuous) "I wait for an hour." (corrija)</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'I have been waiting for an hour.')">I have been waiting for an hour.</li><li onclick="checkAnswer(this, 'I am waiting for an hour.')">I am waiting for an hour.</li><li onclick="checkAnswer(this, 'I have waited for an hour.')">I have waited for an hour.</li></ul><div class="practice-answer">✅ <strong>I have been waiting for an hour.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">4. (Para Present Simple) "They are playing tennis every Sunday." (corrija)</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'They play tennis every Sunday.')">They play tennis every Sunday.</li><li onclick="checkAnswer(this, 'They have played tennis every Sunday.')">They have played tennis every Sunday.</li><li onclick="checkAnswer(this, 'They are play tennis every Sunday.')">They are play tennis every Sunday.</li></ul><div class="practice-answer">✅ <strong>They play tennis every Sunday.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">5. (Para Present Perfect Simple com resultado) "I painted the room. Look!"</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'I have painted the room.')">I have painted the room.</li><li onclick="checkAnswer(this, 'I am painting the room.')">I am painting the room.</li><li onclick="checkAnswer(this, 'I have been painting the room.')">I have been painting the room.</li></ul><div class="practice-answer">✅ <strong>I have painted the room.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">6. (Para Present Continuous) "She usually walks to work, but today she _____."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'is driving')">is driving</li><li onclick="checkAnswer(this, 'drives')">drives</li><li onclick="checkAnswer(this, 'has driven')">has driven</li></ul><div class="practice-answer">✅ <strong>is driving</strong></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRÁTICA 3: CONECTORES ===== -->
+    <div class="flashcard practice" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🔗</span> Prática - Conectores</div>
+      <div class="content">
+        <div class="question">Complete com a palavra correta (for, since, already, yet, just, ever):</div>
+        <div class="practice-content">
+          <div class="practice-item"><div class="practice-question">1. I have been waiting ______ two hours.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'for')">for</li><li onclick="checkAnswer(this, 'since')">since</li><li onclick="checkAnswer(this, 'already')">already</li></ul><div class="practice-answer">✅ <strong>for</strong></div></div>
+          <div class="practice-item"><div class="practice-question">2. She has lived here ______ 2010.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'since')">since</li><li onclick="checkAnswer(this, 'for')">for</li><li onclick="checkAnswer(this, 'yet')">yet</li></ul><div class="practice-answer">✅ <strong>since</strong></div></div>
+          <div class="practice-item"><div class="practice-question">3. Have you ______ been to London?</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'ever')">ever</li><li onclick="checkAnswer(this, 'never')">never</li><li onclick="checkAnswer(this, 'just')">just</li></ul><div class="practice-answer">✅ <strong>ever</strong></div></div>
+          <div class="practice-item"><div class="practice-question">4. I have ______ finished my homework. (acabei agora)</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'just')">just</li><li onclick="checkAnswer(this, 'yet')">yet</li><li onclick="checkAnswer(this, 'for')">for</li></ul><div class="practice-answer">✅ <strong>just</strong></div></div>
+          <div class="practice-item"><div class="practice-question">5. She hasn't called me ______.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'yet')">yet</li><li onclick="checkAnswer(this, 'already')">already</li><li onclick="checkAnswer(this, 'since')">since</li></ul><div class="practice-answer">✅ <strong>yet</strong></div></div>
+          <div class="practice-item"><div class="practice-question">6. I have ______ seen that movie twice.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'already')">already</li><li onclick="checkAnswer(this, 'yet')">yet</li><li onclick="checkAnswer(this, 'for')">for</li></ul><div class="practice-answer">✅ <strong>already</strong></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== QUIZ - MÚLTIPLA ESCOLHA ===== -->
+    <div class="flashcard practice" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">❓</span> Quiz - Múltipla Escolha</div>
+      <div class="content">
+        <div class="question">Escolha a opção correta:</div>
+        <div class="practice-content">
+          <div class="practice-item"><div class="practice-question">1. He usually ______ coffee in the morning.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'drinks')">drinks</li><li onclick="checkAnswer(this, 'is drinking')">is drinking</li><li onclick="checkAnswer(this, 'has drunk')">has drunk</li></ul><div class="practice-answer">✅ <strong>drinks</strong></div></div>
+          <div class="practice-item"><div class="practice-question">2. Look! The children ______ in the garden.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'are playing')">are playing</li><li onclick="checkAnswer(this, 'play')">play</li><li onclick="checkAnswer(this, 'have played')">have played</li></ul><div class="practice-answer">✅ <strong>are playing</strong></div></div>
+          <div class="practice-item"><div class="practice-question">3. I ______ here for three years.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'have worked')">have worked</li><li onclick="checkAnswer(this, 'work')">work</li><li onclick="checkAnswer(this, 'am working')">am working</li></ul><div class="practice-answer">✅ <strong>have worked</strong></div></div>
+          <div class="practice-item"><div class="practice-question">4. She is tired because she ______ all morning.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'has been running')">has been running</li><li onclick="checkAnswer(this, 'has run')">has run</li><li onclick="checkAnswer(this, 'runs')">runs</li></ul><div class="practice-answer">✅ <strong>has been running</strong></div></div>
+          <div class="practice-item"><div class="practice-question">5. He ______ his keys. He can't find them.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'has lost')">has lost</li><li onclick="checkAnswer(this, 'loses')">loses</li><li onclick="checkAnswer(this, 'is losing')">is losing</li></ul><div class="practice-answer">✅ <strong>has lost</strong></div></div>
+          <div class="practice-item"><div class="practice-question">6. Water ______ at 100 degrees Celsius.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'boils')">boils</li><li onclick="checkAnswer(this, 'is boiling')">is boiling</li><li onclick="checkAnswer(this, 'has boiled')">has boiled</li></ul><div class="practice-answer">✅ <strong>boils</strong></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRÁTICA - DIÁLOGO ===== -->
+    <div class="flashcard practice" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">💬</span> Prática - Diálogo</div>
+      <div class="content">
+        <div class="question">Complete o diálogo com a forma correta:</div>
+        <div class="practice-content">
+          <div class="practice-item"><div class="practice-question">A: What ______ you ______ (do) right now?</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'are you doing')">are you doing</li><li onclick="checkAnswer(this, 'do you do')">do you do</li><li onclick="checkAnswer(this, 'have you done')">have you done</li></ul><div class="practice-answer">✅ <strong>are you doing</strong></div></div>
+          <div class="practice-item"><div class="practice-question">B: I ______ (study) for my exam.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'am studying')">am studying</li><li onclick="checkAnswer(this, 'study')">study</li><li onclick="checkAnswer(this, 'have studied')">have studied</li></ul><div class="practice-answer">✅ <strong>am studying</strong></div></div>
+          <div class="practice-item"><div class="practice-question">A: How long ______ you ______ (study) for it?</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'have you been studying')">have you been studying</li><li onclick="checkAnswer(this, 'are you studying')">are you studying</li><li onclick="checkAnswer(this, 'do you study')">do you study</li></ul><div class="practice-answer">✅ <strong>have you been studying</strong></div></div>
+          <div class="practice-item"><div class="practice-question">B: I ______ (study) for three hours already.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'have been studying')">have been studying</li><li onclick="checkAnswer(this, 'am studying')">am studying</li><li onclick="checkAnswer(this, 'study')">study</li></ul><div class="practice-answer">✅ <strong>have been studying</strong></div></div>
+          <div class="practice-item"><div class="practice-question">A: You must be tired. I ______ (finish) my work already.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'have finished')">have finished</li><li onclick="checkAnswer(this, 'am finishing')">am finishing</li><li onclick="checkAnswer(this, 'finish')">finish</li></ul><div class="practice-answer">✅ <strong>have finished</strong></div></div>
+          <div class="practice-item"><div class="practice-question">B: Great! Let's take a break. I ______ (need) a rest.</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'need')">need</li><li onclick="checkAnswer(this, 'am needing')">am needing</li><li onclick="checkAnswer(this, 'have needed')">have needed</li></ul><div class="practice-answer">✅ <strong>need</strong> (stative verb)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRÁTICA - TRADUÇÃO ===== -->
+    <div class="flashcard practice" onclick="revealContent(this)">
+      <div class="flashcard-header"><span class="emoji">🌐</span> Prática - Tradução</div>
+      <div class="content">
+        <div class="question">Traduza para o inglês usando o tempo verbal correto:</div>
+        <div class="practice-content">
+          <div class="practice-item"><div class="practice-question">1. "Eu trabalho aqui desde 2018."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'I have worked here since 2018.')">I have worked here since 2018.</li><li onclick="checkAnswer(this, 'I work here since 2018.')">I work here since 2018.</li><li onclick="checkAnswer(this, 'I am working here since 2018.')">I am working here since 2018.</li></ul><div class="practice-answer">✅ <strong>I have worked here since 2018.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">2. "O que você está fazendo?"</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'What are you doing?')">What are you doing?</li><li onclick="checkAnswer(this, 'What do you do?')">What do you do?</li><li onclick="checkAnswer(this, 'What have you done?')">What have you done?</li></ul><div class="practice-answer">✅ <strong>What are you doing?</strong></div></div>
+          <div class="practice-item"><div class="practice-question">3. "Ela já viajou para o Japão."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'She has already traveled to Japan.')">She has already traveled to Japan.</li><li onclick="checkAnswer(this, 'She already traveled to Japan.')">She already traveled to Japan.</li><li onclick="checkAnswer(this, 'She is already traveling to Japan.')">She is already traveling to Japan.</li></ul><div class="practice-answer">✅ <strong>She has already traveled to Japan.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">4. "Estou esperando há duas horas."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'I have been waiting for two hours.')">I have been waiting for two hours.</li><li onclick="checkAnswer(this, 'I am waiting for two hours.')">I am waiting for two hours.</li><li onclick="checkAnswer(this, 'I wait for two hours.')">I wait for two hours.</li></ul><div class="practice-answer">✅ <strong>I have been waiting for two hours.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">5. "O sol nasce no leste."</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'The sun rises in the east.')">The sun rises in the east.</li><li onclick="checkAnswer(this, 'The sun is rising in the east.')">The sun is rising in the east.</li><li onclick="checkAnswer(this, 'The sun has risen in the east.')">The sun has risen in the east.</li></ul><div class="practice-answer">✅ <strong>The sun rises in the east.</strong></div></div>
+          <div class="practice-item"><div class="practice-question">6. "Ele sempre está perdendo as chaves!" (irritação)</div><ul class="quiz-options"><li onclick="checkAnswer(this, 'He is always losing his keys!')">He is always losing his keys!</li><li onclick="checkAnswer(this, 'He always loses his keys!')">He always loses his keys!</li><li onclick="checkAnswer(this, 'He has always lost his keys!')">He has always lost his keys!</li></ul><div class="practice-answer">✅ <strong>He is always losing his keys!</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KEY VOCABULARY PANEL ===== -->
+  <div class="vocab-panel">
+    <h2>📚 Key Vocabulary / Vocabulário Chave</h2>
+    <div class="vocab-grid">
+      <div class="vocab-item" onclick="speakText('Marketing assistant')"><span class="speaker-icon">🔊</span><span class="vocab-en">Marketing assistant</span><span class="vocab-pt">→ Assistente de marketing</span></div>
+      <div class="vocab-item" onclick="speakText('For a living')"><span class="speaker-icon">🔊</span><span class="vocab-en">For a living</span><span class="vocab-pt">→ Para viver / como profissão</span></div>
+      <div class="vocab-item" onclick="speakText('raise awareness')"><span class="speaker-icon">🔊</span><span class="vocab-en">raise awareness</span><span class="vocab-pt">→ conscientizar</span></div>
+      <div class="vocab-item" onclick="speakText('biased')"><span class="speaker-icon">🔊</span><span class="vocab-en">biased</span><span class="vocab-pt">→ tendencioso</span></div>
+      <div class="vocab-item" onclick="speakText('peaceful demonstration')"><span class="speaker-icon">🔊</span><span class="vocab-en">peaceful demonstration</span><span class="vocab-pt">→ manifestação pacífica</span></div>
+      <div class="vocab-item" onclick="speakText('coverage')"><span class="speaker-icon">🔊</span><span class="vocab-en">coverage</span><span class="vocab-pt">→ cobertura (jornalística)</span></div>
+    </div>
+    <p style="font-size:0.8rem; color:#475569; margin-top:10px;">🎧 Clique nas palavras em inglês para ouvir a pronúncia.</p>
+  </div>
+
+  <footer>
+    Material criado para estudo — Edson D'Aguiar<br>
+    <span class="copyright">© @InglêsFácilGratuito</span>
+  </footer>
+
+  <script>
+    function revealContent(card) {
+      const contents = card.querySelectorAll('.content');
+      let foundActive = false;
+      contents.forEach(content => {
+        if (!foundActive && !content.classList.contains('active')) {
+          content.classList.add('active');
+          foundActive = true;
+        } else if (foundActive) {
+          content.classList.remove('active');
+        }
+      });
+      if (!foundActive) {
+        contents.forEach(content => content.classList.remove('active'));
+        if (contents[0]) contents[0].classList.add('active');
+      }
+    }
+
+    function filterCards(category) {
+      const cards = document.querySelectorAll('.flashcard');
+      cards.forEach(card => {
+        if (category === 'all') {
+          card.classList.remove('hidden');
+        } else if (card.classList.contains(category)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function checkAnswer(element, correctAnswer) {
+      const selected = element.textContent.trim();
+      const isCorrect = selected === correctAnswer;
+      const parent = element.parentElement;
+      const options = parent.querySelectorAll('li');
+      options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+      if (isCorrect) {
+        element.classList.add('correct');
+      } else {
+        element.classList.add('incorrect');
+        options.forEach(opt => {
+          if (opt.textContent.trim() === correctAnswer) opt.classList.add('correct');
+        });
+      }
+      const answerDiv = parent.nextElementSibling;
+      if (answerDiv && answerDiv.classList.contains('practice-answer')) {
+        answerDiv.classList.add('active');
+      }
+      event.stopPropagation();
+    }
+
+    // Speech synthesis for vocabulary
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        window.speechSynthesis.cancel(); // cancel any previous speech
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert('Seu navegador não suporta síntese de voz.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const firstCard = document.querySelector('.flashcard');
+      if (firstCard) {
+        const firstContent = firstCard.querySelector('.content');
+        if (firstContent) firstContent.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
